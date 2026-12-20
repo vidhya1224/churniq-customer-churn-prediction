@@ -186,3 +186,20 @@ and terms of its original authors.
 1. Download the dataset from the Kaggle link above.
 2. Rename the CSV file to `telco_customer_churn.csv`.
 3. Place the file inside the `data/` folder.
+
+
+## Live Demonstration
+
+The deployed application uses synthetic customer data
+for demonstration purposes.
+
+- Synthetic customer records: 7,043
+- Algorithm: Logistic Regression
+- Demo accuracy: 70.76%
+- Demo ROC-AUC: 0.7467
+
+These metrics represent synthetic-data performance,
+not real-world predictive performance.
+
+The original research dataset and customer-level
+reports are excluded from the public deployment.

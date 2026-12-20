@@ -41,14 +41,14 @@ REPORTS_DIR = BASE_DIR / "reports"
 @st.cache_data
 def load_data():
     return pd.read_csv(
-        DATA_DIR / "telco_customer_churn.csv"
+        DATA_DIR / "telco_customer_churn_demo.csv"
     )
 
 
 @st.cache_resource
 def load_model():
     return joblib.load(
-        MODEL_DIR / "customer_churn_model.pkl"
+        MODEL_DIR / "customer_churn_demo_model.pkl"
     )
 
 
@@ -64,7 +64,7 @@ model = bundle["model"]
 threshold = bundle["threshold"]
 
 risk_df = load_report(
-    "customer_risk_predictions.csv"
+    "customer_risk_predictions_demo.csv"
 )
 
 risk_colors = {
@@ -75,6 +75,12 @@ risk_colors = {
 
 # Sidebar
 st.sidebar.title("📊 ChurnIQ")
+
+st.sidebar.warning(
+    "Demo Mode: Synthetic customer data and model. "
+    "Results are for demonstration purposes only."
+)
+
 st.sidebar.caption("Customer Retention Intelligence")
 
 pages = ["Overview", "Churn Analytics", "Predict Churn",
@@ -140,7 +146,7 @@ if page == "Overview":
         show_chart(fig)
 
     with right:
-        tenure = load_report("tenure_churn_summary.csv")
+        tenure = load_report("tenure_churn_summary_demo.csv")
 
         fig = px.bar(
             tenure,
@@ -572,7 +578,7 @@ elif page == "Model & Reports":
 
     st.subheader("Optimized Logistic Regression")
 
-    performance = load_report("model_performance.csv")
+    performance = load_report("model_performance_demo.csv")
 
     columns = st.columns(len(performance))
 
@@ -599,7 +605,7 @@ elif page == "Model & Reports":
 
     st.subheader("Top Model Features")
 
-    importance = load_report("feature_importance.csv")
+    importance = load_report("feature_importance_demo.csv")
 
     fig = px.bar(
         importance.head(15).sort_values("Importance"),
@@ -621,7 +627,13 @@ elif page == "Model & Reports":
     st.subheader("Download Business Reports")
 
     report_columns = st.columns(2)
-    for idx, file in enumerate(sorted(REPORTS_DIR.glob("*.csv"))):
+    for idx, file in enumerate(sorted(
+        f for f in REPORTS_DIR.glob("*_demo.csv")
+        if f.name not in {
+            "customer_risk_predictions_demo.csv",
+            "high_risk_customers_demo.csv"
+        }
+    )):
 
         report_columns[idx % 2].download_button(
             label=f"Download {file.stem.replace('_', ' ').title()}",

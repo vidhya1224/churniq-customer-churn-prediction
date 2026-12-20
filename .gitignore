@@ -40,3 +40,7 @@ reports/high_risk_customers.csv
 
 # Original notebook with saved outputs
 notebooks/customer_churn_analysis.ipynb
+
+data/telco_customer_churn_public.csv
+reports/customer_risk_predictions_public.csv
+reports/high_risk_customers_public.csv
