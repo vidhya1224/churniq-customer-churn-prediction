@@ -1,0 +1,42 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Backup files
+app_backup.py
+*.bak
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.streamlit/secrets.toml
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Local backup files
+# Original dataset
+data/*.csv
+# Customer-level reports
+reports/customer_risk_predictions.csv
+reports/high_risk_customers.csv
+# Credentials and secrets
+
+# Original notebook with saved outputs
+notebooks/customer_churn_analysis.ipynb
